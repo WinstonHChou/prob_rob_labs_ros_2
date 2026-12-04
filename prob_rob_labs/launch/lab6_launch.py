@@ -44,4 +44,13 @@ def generate_launch_description():
                 'map_path': LaunchConfiguration('map_path'),
             }],
         ),
+        Node(
+            package='prob_rob_labs',
+            executable='ekf_error',
+            name='ekf_error',
+            output='screen',
+            parameters=[{
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+            }],
+        ),
     ])
