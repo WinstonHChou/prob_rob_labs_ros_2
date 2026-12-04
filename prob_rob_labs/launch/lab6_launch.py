@@ -53,4 +53,13 @@ def generate_launch_description():
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
             }],
         ),
+        Node(
+            package='prob_rob_labs',
+            executable='map_odom_broadcaster',
+            name='map_odom_broadcaster',
+            output='screen',
+            parameters=[{
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+            }],
+        ),
     ])

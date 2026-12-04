@@ -65,6 +65,7 @@ class EkfLocalization(Node):
         self.declare_parameter('alpha4', 0.1)
         self.declare_parameter('odom_topic', '/odom')
         self.declare_parameter('ekf_pose_topic', '/ekf_pose')
+        self.declare_parameter('ekf_updated_pose_topic', '/ekf_pose_updated')
         self.declare_parameter('map_frame', 'map')
         self.declare_parameter('base_frame', 'base_link')
         self.declare_parameter('camera_frame', 'camera_rgb_frame')
@@ -116,6 +117,11 @@ class EkfLocalization(Node):
         self._pose_pub = self.create_publisher(
             PoseWithCovarianceStamped,
             self.get_parameter('ekf_pose_topic').value,
+            10,
+        )
+        self._updated_pose_pub = self.create_publisher(
+            PoseWithCovarianceStamped,
+            self.get_parameter('ekf_updated_pose_topic').value,
             10,
         )
 
@@ -311,7 +317,7 @@ class EkfLocalization(Node):
 
         self.mu, self.sigma = self._camera_to_base(mu_c, sigma_c)
 
-    def _publish_pose(self, stamp_ns: int):
+    def _publish_pose(self, stamp_ns: int, measurement_updated: bool = False):
         msg = PoseWithCovarianceStamped()
         msg.header.stamp.sec, msg.header.stamp.nanosec = divmod(
             stamp_ns, 1_000_000_000
@@ -332,6 +338,8 @@ class EkfLocalization(Node):
                 )
 
         self._pose_pub.publish(msg)
+        if measurement_updated:
+            self._updated_pose_pub.publish(msg)
 
     def _on_camera(self, msg):
         self.fx = msg.p[0]
@@ -434,7 +442,7 @@ class EkfLocalization(Node):
         distance, bearing = measurement
         self._update(color, distance, bearing)
         self.state_time_ns = stamp_ns
-        self._publish_pose(stamp_ns)
+        self._publish_pose(stamp_ns, measurement_updated=True)
 
 
 def main():

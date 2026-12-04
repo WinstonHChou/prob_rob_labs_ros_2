@@ -45,6 +45,7 @@ setup(
             'measurement_error_logger = lab5.measurement_error_logger:main',
             'ekf_localization = lab6.ekf_localization:main',
             'ekf_error = lab6.ekf_error:main',
+            'map_odom_broadcaster = lab6.map_odom_broadcaster:main',
             'gz_twist_publisher = gz_twist_publisher.gz_twist_publisher:main',
             'image_mean_feature_x = image_mean_feature_x.image_mean_feature_x:main',
             'flaky_door_opener = flaky_door_opener.flaky_door_opener:main',
